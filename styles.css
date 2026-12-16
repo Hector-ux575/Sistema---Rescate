@@ -66,6 +66,7 @@ main {
   margin: 2rem auto;
   display: grid;
   gap: 2rem;
+  min-width: 0; /* Evita que el contenido desborde en móvil */
 }
 
 section {
@@ -73,6 +74,8 @@ section {
   padding: 1.8rem;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 0; /* Permite que la tabla interna haga scroll sin ensanchar la tarjeta */
+  overflow-x: hidden;
 }
 
 h2 {
