@@ -21,7 +21,7 @@
     <main>
       <section>
         <h2>Formulario para Reporte de Rescates</h2>
-        <form action="#" method="post">
+        <form id="form-rescate">
           <fieldset>
             <legend>Información del Rescatador</legend>
             <label for="nombre">Nombre Completo:</label>
@@ -63,5 +63,46 @@
     <footer>
       <p>&copy; 2026 Sistema de Rescate. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+      document
+        .getElementById("form-rescate")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const datosRescate = {
+            nombre: document.getElementById("nombre").value,
+            correo: document.getElementById("correo").value,
+            tipo: document.getElementById("tipo").value,
+            fecha: document.getElementById("fecha").value,
+            descripcion: document.getElementById("descripcion").value,
+          };
+
+          try {
+            const respuesta = await fetch(
+              "http://localhost:5000/api/rescates",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(datosRescate),
+              },
+            );
+
+            if (respuesta.ok) {
+              alert("¡Reporte de rescate guardado correctamente!");
+              document.getElementById("form-rescate").reset();
+            } else {
+              alert("Hubo un error al guardar el reporte.");
+            }
+          } catch (error) {
+            console.error("Error:", error);
+            alert(
+              "No se pudo conectar con el servidor. Verifica que esté encendido.",
+            );
+          }
+        });
+    </script>
   </body>
 </html>

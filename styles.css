@@ -228,3 +228,13 @@ footer {
     overflow-x: auto; /* Permite deslizar la tabla horizontalmente en celulares pequeños */
   }
 }
+
+/* Hacer que la tabla tenga barra de desplazamiento horizontal en pantallas pequeñas */
+section {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 750px;
+}
